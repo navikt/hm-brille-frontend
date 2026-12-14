@@ -70,7 +70,7 @@ export function KravForm() {
             {t('krav.overskrift_om_brillen')}
           </Heading>
           <Avstand paddingBottom={3} paddingTop={4}>
-            <Avstand paddingTop={4} marginBottom={8}>
+            <Avstand paddingTop={2} marginBottom={8}>
               <Bestillingsdato />
             </Avstand>
             <Avstand marginBottom={8}>
@@ -130,5 +130,5 @@ export function KravForm() {
         </form>
       </FormProvider>
     </>
-  );
+  )
 }

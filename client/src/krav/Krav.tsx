@@ -16,6 +16,7 @@ import { logSkjemaStartet } from '../utils/amplitude'
 import { Barn } from './Barn/Barn'
 import { Brukervilkår } from './Brukervilkår'
 import { HentBarnForm } from './HentBarnForm'
+import { ForGammel } from './ForGammel'
 import { IkkeFunnet } from './IkkeFunnet'
 import { KravForm } from './KravForm'
 import { KravSteg } from './KravSteg'
@@ -25,9 +26,11 @@ import { Bedrift } from './Bedrift/Bedrift'
 export function Krav() {
   const { t } = useTranslation()
   const { appState, setAppState } = useApplicationContext()
-  const { post: hentBruker, data: hentBrukerData } = usePost<HentInnbyggerRequest, HentInnbyggerResponse>(
-    '/innbyggere/sok'
-  )
+  const {
+    post: hentBruker,
+    data: hentBrukerData,
+    reset: resetHentBruker,
+  } = usePost<HentInnbyggerRequest, HentInnbyggerResponse>('/innbyggere/sok')
   const {
     data: lestOgGodtattVilkår,
     isValidating: brukerVilkårLoading,
@@ -38,11 +41,12 @@ export function Krav() {
 
   useEffect(() => {
     if (hentBrukerData) {
+      const forGammel = hentBrukerData.forGammel === true
       setAppState((prev) => ({
         ...prev,
-        barnNavn: hentBrukerData.navn,
-        barnAlder: hentBrukerData.alder,
-        barnFnr: hentBrukerData.fnr,
+        barnNavn: forGammel ? '' : hentBrukerData.navn,
+        barnAlder: forGammel ? undefined : hentBrukerData.alder ?? undefined,
+        barnFnr: forGammel ? '' : hentBrukerData.fnr,
       }))
     }
   }, [hentBrukerData])
@@ -109,9 +113,17 @@ export function Krav() {
               onValid={async ({ fnr }) => {
                 await hentBruker({ fnr })
               }}
+              onReset={() => {
+                resetHentBruker()
+                setAppState((prev) => ({ ...prev, barnFnr: '', barnNavn: '', barnAlder: undefined }))
+              }}
             />
             {hentBrukerData &&
-              (hentBrukerData.fnr ? (
+              (hentBrukerData.forGammel ? (
+                <Box marginBlock="space-20">
+                  <ForGammel />
+                </Box>
+              ) : hentBrukerData.fnr ? (
                 <Avstand marginTop={2} marginBottom={5}>
                   <Barn {...hentBrukerData} />
                   <Avstand marginTop={5}>

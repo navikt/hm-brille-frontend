@@ -45,5 +45,6 @@ function getSpacingStyle(props: MarginPadding, centered?: boolean): CSSPropertie
 }
 
 export function spacingVar(space?: number): string | undefined {
-  return typeof space === 'number' ? `var(--a-spacing-${space})` : undefined
+  // Aksel v8 names spacing tokens by pixel value; the old --a-spacing-N scale was N * 4px.
+  return typeof space === 'number' ? `var(--ax-space-${space * 4})` : undefined
 }

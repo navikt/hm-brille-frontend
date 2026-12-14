@@ -38,6 +38,15 @@ const handlers: RequestHandler[] = [
     const req = await request.json()
     const { fnr } = req
 
+    if (fnr === '15858010060') {
+      return HttpResponse.json({
+        fnr,
+        navn: '',
+        alder: null,
+        forGammel: true,
+      })
+    }
+
     if (fnr === '08887799742') {
       return HttpResponse.json({
           fnr,

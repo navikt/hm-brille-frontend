@@ -6,7 +6,7 @@ import styles from './Barn.module.css'
 export interface BarnProps {
   fnr: string
   navn: string
-  alder?: number
+  alder?: number | null
 }
 
 export function Barn(props: BarnProps) {

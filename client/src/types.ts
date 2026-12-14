@@ -16,7 +16,8 @@ export interface HentInnbyggerRequest {
 export interface HentInnbyggerResponse {
   fnr: string
   navn: string
-  alder?: number
+  alder?: number | null
+  forGammel?: boolean
 }
 
 export enum AvvisningsType {

@@ -10,10 +10,11 @@ export interface HentBarnFormData {
 export interface HentBarnFormProps {
   onValid: SubmitHandler<HentBarnFormData>
   onInvalid?: SubmitErrorHandler<HentBarnFormData>
+  onReset?(): void
 }
 
 export function HentBarnForm(props: HentBarnFormProps) {
-  const { onValid, onInvalid } = props
+  const { onValid, onInvalid, onReset } = props
   const { t } = useTranslation()
   const {
     control,
@@ -37,6 +38,11 @@ export function HentBarnForm(props: HentBarnFormProps) {
             size="medium"
             error={errors.fnr?.message}
             {...field}
+            onChange={(value) => {
+              field.onChange(value)
+              onReset?.()
+            }}
+            onClear={() => onReset?.()}
           >
             <Search.Button type="submit" loading={isSubmitting} />
           </Search>
