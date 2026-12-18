@@ -29,8 +29,9 @@ export function Krav() {
   const {
     post: hentBruker,
     data: hentBrukerData,
+    error: hentBrukerError,
     reset: resetHentBruker,
-  } = usePost<HentInnbyggerRequest, HentInnbyggerResponse>('/innbyggere/sok')
+  } = usePost<HentInnbyggerRequest, HentInnbyggerResponse>('/innbyggere/sok', [429])
   const {
     data: lestOgGodtattVilkår,
     isValidating: brukerVilkårLoading,
@@ -118,6 +119,11 @@ export function Krav() {
                 setAppState((prev) => ({ ...prev, barnFnr: '', barnNavn: '', barnAlder: undefined }))
               }}
             />
+            {hentBrukerError?.status === 429 && (
+              <Box marginBlock="space-20">
+                <Alert variant="warning">{t('krav.for_mange_oppslag')}</Alert>
+              </Box>
+            )}
             {hentBrukerData &&
               (hentBrukerData.forGammel ? (
                 <Box marginBlock="space-20">

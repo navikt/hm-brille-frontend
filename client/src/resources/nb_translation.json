@@ -47,6 +47,7 @@
   "forside.overskrift_om_ordningen.abonnement3": "Optiker kan ikke sende inn krav om tilskudd til briller som anskaffes gjennom en slik avtale.",
   "krav.barnet_ikke_funnet": "Barnet ble ikke funnet.",
   "krav.barnet_for_gammel": "Personen er 19 år eller eldre og har ikke rett på støtte.",
+  "krav.for_mange_oppslag": "Du har gjort for mange oppslag på kort tid. Vent litt og prøv igjen.",
   "krav.brillestøtte_beløp": "Brillestøtte på opp til {{satsBeløp}} kroner",
   "krav.brillestøtte_beløp_alt": "Brillestøtte på {{satsBeløp}} kroner",
   "krav.brillestøtte_for_hele_brillen": "Barnet får støtte for hele kostnaden på brillen.",

@@ -43,6 +43,7 @@
   "forside.overskrift_om_ordningen.beskrivelse2": "<1>Brillekalkulatoren</1> er tilgjengeleg for alle som ynskjer å sjå om dei kan få stønad til briller til born.",
   "krav.barnet_ikke_funnet": "bornet vart ikkje funne.",
   "krav.barnet_for_gammel": "Personen er 19 år eller eldre og har ikkje rett på stønad.",
+  "krav.for_mange_oppslag": "Du har gjort for mange oppslag på kort tid. Vent litt og prøv igjen.",
   "krav.brillestøtte_beløp": "Brillestøtte på opp til {{satsBeløp}} kroner",
   "krav.brillestøtte_beløp_alt": "Brillestøtte på {{satsBeløp}} kroner",
   "krav.brillestøtte_for_hele_brillen": "bornet får støtte for heile kostnaden på brilla.",

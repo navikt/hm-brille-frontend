@@ -3,9 +3,13 @@ import { useErrorHandler } from 'react-error-boundary'
 import { http } from './http'
 import { Resultat } from './types'
 
-export function usePost<B, T>(url: string): { post(body: B): Promise<void>; reset(): void } & Resultat<T> {
+export function usePost<B, T>(
+  url: string,
+  håndterteStatuser: number[] = []
+): { post(body: B): Promise<void>; reset(): void } & Resultat<T> {
   const [[resultat, loading], setResultat] = useState<[Resultat<T>, boolean]>([{}, false])
-  useErrorHandler(resultat.error)
+  // Statuses the caller renders itself are kept out of the error boundary
+  useErrorHandler(resultat.error && !håndterteStatuser.includes(resultat.error.status) ? resultat.error : undefined)
   return {
     async post(body) {
       setResultat([{}, true])
